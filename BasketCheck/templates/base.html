@@ -1,0 +1,3 @@
+<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>BasketCheck</title><link rel="stylesheet" href="{{ url_for('static',filename='css/style.css') }}"></head><body>
+<header><h1>BasketCheck</h1><p>Анализ стоимости потребительской корзины</p><nav><a href="/">Данные</a><a href="/compare">Сравнение</a><a href="/dynamics">Динамика</a></nav></header>
+<main>{% with messages=get_flashed_messages() %}{% if messages %}<section class="messages">{% for m in messages %}<p>{{m}}</p>{% endfor %}</section>{% endif %}{% endwith %}{% block content %}{% endblock %}</main><footer>Учебный проект · демонстрационные данные вымышлены</footer></body></html>

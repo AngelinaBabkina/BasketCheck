@@ -1,0 +1,8 @@
+{% extends "base.html" %}{% block content %}
+<h2>{% if basket %}Изменение корзины{% else %}Новая корзина{% endif %}</h2>
+<form method="post" class="basket-form"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+<label>Название корзины<input name="name" required maxlength="120" value="{{ basket.name if basket else '' }}"></label>
+<h3>Состав корзины</h3><p class="hint">Укажите количество только для тех продуктов, которые нужно включить. Пустое поле означает, что продукт не входит в корзину.</p>
+<div class="grid">{% for p in products %}<label>{{p.name}} ({{p.unit}})<input type="number" name="quantity_{{p.id}}" min="0.01" step="0.01" value="{{selected.get(p.id, '')}}" placeholder="Не включать"></label>{% endfor %}</div>
+<button type="submit">Сохранить корзину</button> <a href="{{ url_for('index') }}">Отмена</a>
+</form>{% endblock %}
